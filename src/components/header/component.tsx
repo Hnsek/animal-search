@@ -1,23 +1,23 @@
 import type { ReactNode } from "react"
 import "./style.css"
 
-type HeaderProps = {
+export type HeaderContainerProps = {
     children : ReactNode
 }
-export const Header = (props: HeaderProps) => {
-    return <div>
+export const HeaderContainer = (props: HeaderContainerProps) => {
+    return <div className="header">
         {props.children}
     </div>
 }
 
-type HeaderTitleProps = {
+export type HeaderTitleProps = {
     children : string
 }
 export const HeaderTitle = (props: HeaderTitleProps) => {
     return <h1>{props.children}</h1>
 }
 
-type HeaderActionsProps = {
+export type HeaderActionsProps = {
     children : ReactNode
 }
 export const HeaderActions = (props: HeaderActionsProps) => {
@@ -26,7 +26,7 @@ export const HeaderActions = (props: HeaderActionsProps) => {
     </div>
 }
 
-type HeaderUserProps = {
+export type HeaderUserProps = {
     uri: string
 }
 export const HeaderUser = (props: HeaderUserProps) => {
