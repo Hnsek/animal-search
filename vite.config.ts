@@ -2,6 +2,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import path from 'path'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
+import tailwindcss from '@tailwindcss/vite';
 
 const srcRoot = path.resolve(__dirname, './src');
 
@@ -12,7 +13,8 @@ export default defineConfig({
       target: 'react',
       autoCodeSplitting: true,
     }),
-    react()
+    react(),
+    tailwindcss(),
   ],
   resolve:{
     alias:{
