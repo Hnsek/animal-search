@@ -5,8 +5,11 @@ export type HeaderContainerProps = {
     children : ReactNode
 }
 export const HeaderContainer = (props: HeaderContainerProps) => {
-    return <div className="header">
-        {props.children}
+    return <div className="header-container">
+        <div className="header-content">
+            {props.children}
+        </div>
+        <div className="separator"></div>
     </div>
 }
 
