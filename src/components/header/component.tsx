@@ -14,14 +14,14 @@ export type HeaderTitleProps = {
     children : string
 }
 export const HeaderTitle = (props: HeaderTitleProps) => {
-    return <h1>{props.children}</h1>
+    return <h1 className="title">{props.children}</h1>
 }
 
 export type HeaderActionsProps = {
     children : ReactNode
 }
 export const HeaderActions = (props: HeaderActionsProps) => {
-    return <div>
+    return <div className="actions-container">
         {props.children}
     </div>
 }
@@ -30,6 +30,6 @@ export type HeaderUserProps = {
     uri: string
 }
 export const HeaderUser = (props: HeaderUserProps) => {
-    return <img src={props.uri}/>
+    return <img className="user-photo" src={props.uri}/>
 }
 
