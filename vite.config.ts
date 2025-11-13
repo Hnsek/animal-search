@@ -1,13 +1,19 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import path from 'path'
-
+import { tanstackRouter } from '@tanstack/router-plugin/vite'
 
 const srcRoot = path.resolve(__dirname, './src');
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    tanstackRouter({
+      target: 'react',
+      autoCodeSplitting: true,
+    }),
+    react()
+  ],
   resolve:{
     alias:{
       "@":srcRoot
