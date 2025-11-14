@@ -22,3 +22,15 @@
 .description{
     color: rgb(58, 58, 58);
 }
+
+.bordered-card{
+    display: flex;
+    flex-direction: column;
+    padding-left: 1em;
+    border-width:0.1em;
+    border-color: rgb(230, 229, 229);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 1px 8px;
+    padding: 1em;
+    border-radius: 2%;
+    /* background-color: red; */
+}

@@ -11,6 +11,16 @@ export const Card = (props: CardProps) => {
     </div>
 }
 
+export type CardBorderedProps = {
+    children: ReactNode
+}
+
+export const CardBordered = (props: CardProps) => {
+    return <div className="bordered-card">
+        {props.children}
+    </div>
+}
+
 export type CardContainerProps = {
     children: ReactNode;
     classname?: string;
@@ -44,4 +54,12 @@ export type CardDescriptionProps = {
 
 export const CardDescription = (props: CardDescriptionProps) => {
     return <p className="description">{props.children}</p>
+}
+
+export type CardImageProps = {
+    url: string
+}
+
+export const CardImage = (props : CardImageProps) => {
+    return <img key={props.url} className="card-image" src={props.url}/>
 }
