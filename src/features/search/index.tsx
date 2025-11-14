@@ -26,15 +26,15 @@ export default () => {
     const onSelect = (data: Animal) => {
         setSelected(data)
     }
-
+    
     return <div className="search-container">
         <SearchHeader query={query}/>
         <div className="content-container">
             <div className="search-card-container">
-                {query ? <AnimalList key={query} data={data} onSelect={onSelect}/> : <EmptyAlert>
+                {!data || !query ? <EmptyAlert>
                     <EmptyAlert.Message>No results found for: <span style={{fontWeight: 500}}>{query}</span></EmptyAlert.Message>
                     <EmptyAlert.Message>Try looking for: <span style={{fontWeight: 500}}>insect, fish, horse, crocodilla, bear, cetacean, cow, lion, rabbit, cat, snake, dog, bird</span></EmptyAlert.Message>
-                </EmptyAlert>
+                </EmptyAlert> :<AnimalList key={query} data={data} onSelect={onSelect}/>
                 }
             </div>
             {
