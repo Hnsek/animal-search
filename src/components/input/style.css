@@ -12,32 +12,34 @@
 .input-container{
     display: flex;
     height: 2.5em;
+    position: relative;
 }
 
-.search-icon{
+.left-icon{
     width: 1em;
 }
 
-.search-icon-container{
+.left-icon-container{
     position:absolute;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 2.5em;
+    height: 100%;
+    aspect-ratio: 0.5;
     margin-left: 0.8em;
 }
 
-.x-icon{
+.right-icon{
     width: 1em;
 }
 
-.x-icon-container{
+.right-icon-container{
     position: absolute;
     display: flex;
     right:0;
     align-items: center;
     justify-content: center;
-    height: 2.5em;
     margin-right: 0.8em;
-    background-color: red;
+    height: 100%;
+    aspect-ratio: 0.5;
 }
