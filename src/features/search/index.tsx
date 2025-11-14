@@ -2,6 +2,10 @@ import { useSearch } from "@tanstack/react-router";
 import { SearchHeader } from "./components/header"
 import { useAnimals } from "./hooks/use-animals";
 import Card from "./components/card"
+import { useState } from "react";
+import type { Animal } from "@/entities/animal";
+
+import "./style.css"
 
 type Query = {
   q: string
@@ -15,18 +19,42 @@ export default () => {
 
     const { data, loading } = useAnimals()
 
-    return <div style={{ width: "100vw", height: "100vh", overflow:"hidden"}}>
+    const [selected, setSelected] = useState<Animal | undefined>()
+
+    const onSelect = (data: Animal) => {
+        setSelected(data)
+    }
+
+    return <div className="search-container">
         <SearchHeader query={query}/>
-        <div style={{ width: "100%", height: "100%", overflowX:"hidden", padding:"2em"}}>
-            <Card.Container classname="">
-                {data.map((animal) => {
-                    return <Card>
-                        <Card.Subtitle>{animal.url}</Card.Subtitle>
-                        <Card.Title>{animal.title}</Card.Title>
-                        <Card.Description>{animal.description}</Card.Description>
-                    </Card>
-                })}
-            </Card.Container>
+        <div className="content-container">
+            <div className="search-card-container">
+                <Card.Container >
+                    {data.map((animal) => {
+                        return <Card key={animal.id}>
+                            <Card.Subtitle>{animal.url}</Card.Subtitle>
+                            <Card.Title>
+                                <button style={{cursor: "pointer"}} onClick={() => onSelect(animal)}>{animal.title}</button>
+                            </Card.Title>
+                            <Card.Description>{animal.description}</Card.Description>
+                        </Card>
+                    })}
+                </Card.Container>
+            </div>
+            {
+                selected ? 
+                    <div className="selected-container">
+                        <Card.Bordered>
+                            <Card.Image url={selected.image}/>
+                            <Card.Subtitle>{selected.url}</Card.Subtitle>
+                            <Card.Title>{selected.title}</Card.Title>
+                            <Card.Description>{selected.description}</Card.Description>
+                        </Card.Bordered>
+                    </div>
+                    :
+                    undefined
+            }
+
         </div>
     </div>
     }
