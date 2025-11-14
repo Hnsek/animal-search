@@ -11,20 +11,20 @@ export const SearchInput = (props : SearchInputProps) => {
 }
 
 export type InputLeftIconProps = {
-    icon: string
+    children?: ReactNode
 }
 export const InputLeftIcon = (props: InputLeftIconProps) => {
-    return <div className="search-icon-container">
-        <img className="search-icon" src={props.icon}/>
+    return <div className="left-icon-container">
+        {props.children}
     </div>
 }
 
 export type InputRightIconProps = {
-    icon: string
+    children?: ReactNode
 }
 export const InputRightIcon = (props: InputRightIconProps) => {
-    return <div className="x-icon-container">
-            <img className="x-icon" src={props.icon}/>
+    return <div className="right-icon-container">
+            {props.children}
         </div>
 }
 
