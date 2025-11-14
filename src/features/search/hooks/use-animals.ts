@@ -12,16 +12,19 @@ export const useAnimals = () => {
         data: [],
         loading: true
     })
-
+    
 
     useEffect(() => {
 
         const data = findAll()
 
-        setResult({
-            data,
-            loading: false
-        })
+        setTimeout(() => {
+            setResult({
+                data,
+                loading: false
+            })
+        }, 1000)
+
 
     }, [])
 
