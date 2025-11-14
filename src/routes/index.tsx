@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router'
+import { createFileRoute, useNavigate } from '@tanstack/react-router'
 import Header from "@/components/header"
 import "./style.css"
 import Input from '@/components/input'
@@ -35,6 +35,8 @@ function Index() {
 
 const Content = () => {
 
+  const navigate = useNavigate()
+
   const [value, setValue] = useState<string>("")
 
   const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -42,6 +44,19 @@ const Content = () => {
   }
 
   const onClear = () => setValue("")
+
+  const onSearch = () => {
+    if(!value){
+      return
+    }
+
+    navigate({
+      to:"/search",
+      search:{
+        q: value
+      }
+    })
+  }
 
   return <div className='content-container'>
       <div className='content-form-container'>
@@ -61,7 +76,7 @@ const Content = () => {
               undefined
           }
         </Input.SearchInput>
-        { value ? <Button className='button-inactive'>Buscar</Button> : undefined }
+        { value ? <Button onClick={onSearch} className='button-inactive'>Buscar</Button> : undefined }
       </div>
   </div>
 }
