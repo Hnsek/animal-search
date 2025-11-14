@@ -5,6 +5,7 @@ import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import tailwindcss from '@tailwindcss/vite';
 
 const srcRoot = path.resolve(__dirname, './src');
+const root = path.resolve(__dirname, '.');
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -18,7 +19,8 @@ export default defineConfig({
   ],
   resolve:{
     alias:{
-      "@":srcRoot
+      "@":srcRoot,
+      ":":root
     }
   }
 })
