@@ -1,13 +1,13 @@
-import type { ReactNode } from "react"
+import type { HTMLAttributes, ReactNode } from "react"
 import "./style.css"
 
 export type CardProps = {
     children: ReactNode
-}
+} & HTMLAttributes<HTMLDivElement>
 
-export const Card = (props: CardProps) => {
-    return <div className="card">
-        {props.children}
+export const Card = ({children, ...props}: CardProps) => {
+    return <div className="card" {...props}>
+        {children}
     </div>
 }
 
@@ -62,4 +62,14 @@ export type CardImageProps = {
 
 export const CardImage = (props : CardImageProps) => {
     return <img key={props.url} className="card-image" src={props.url}/>
+}
+
+
+export type CardLoadingProps = {
+    classname?: string;
+    
+} & HTMLAttributes<HTMLDivElement>
+
+export const CardLoading = ({className, ...props} : CardLoadingProps) => {
+    return <div className={`loading ${className}`} {...props}></div>
 }

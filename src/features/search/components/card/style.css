@@ -32,5 +32,35 @@
     box-shadow: rgba(0, 0, 0, 0.24) 0px 1px 8px;
     padding: 1em;
     border-radius: 2%;
-    /* background-color: red; */
+}
+
+.loading{
+  position: relative;
+  overflow: hidden;
+  background-color: #ddd;
+  border-radius: 4px;
+  height: 1em;
+  margin-bottom: 0.5em;
+}
+
+.loading::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100px;
+  height: 100%;
+  width: 100px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  to {
+    left: 100%;
+  }
 }

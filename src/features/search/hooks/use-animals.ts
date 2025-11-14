@@ -23,7 +23,7 @@ export const useAnimals = () => {
                 data,
                 loading: false
             })
-        }, 1000)
+        }, 2000)
 
 
     }, [])

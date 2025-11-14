@@ -7,10 +7,19 @@ type AnimalListProps = {
 }
 
 export const AnimalList = (props : AnimalListProps) => {
-    if(!props.data.length){
-
-    }
     
+    
+    if(!props.data.length){
+        return [...new Array(10)]
+            .map((_, index) => {
+                return <Card key={index} style={{marginBottom: "2em"}}>
+                    <Card.Loading style={{width:"30%"}}/>
+                    <Card.Loading style={{width:"20%"}}/>
+                    <Card.Loading/>
+                </Card>
+            })
+    }
+
     return <Card.Container>
             {props.data.map((animal) => {
                 return <Card key={animal.id}>
