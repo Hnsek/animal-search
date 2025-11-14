@@ -7,7 +7,7 @@ type Result = {
     loading: boolean
 }
 
-export const useAnimals = () => {
+export const useAnimals = (text: string) => {
     const [result, setResult] = useState<Result>({
         data: [],
         loading: true
@@ -15,6 +15,11 @@ export const useAnimals = () => {
     
 
     useEffect(() => {
+
+        setResult({
+            data:[],
+            loading: true
+        })
 
         const data = findAll()
 
@@ -26,7 +31,7 @@ export const useAnimals = () => {
         }, 2000)
 
 
-    }, [])
+    }, [text])
 
     return result
 }

@@ -12,5 +12,8 @@ export const Route = createFileRoute('/search')({
     return {
       q: search.q as string
     }
-  }
+  },
+  loaderDeps: ({ search }) => ({
+    q: search.q,
+  }),
 })

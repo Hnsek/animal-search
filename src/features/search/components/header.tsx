@@ -4,12 +4,15 @@ import Input from '@/components/input'
 import MagnifyingGlassIcon from "@/assets/icons/magnifying-glass.svg"
 import XICon from "@/assets/icons/x.svg"
 import { useState } from 'react'
+import { useNavigate } from '@tanstack/react-router'
 
 type SearchHeaderProps = {
   query : string
 }
 
 export const SearchHeader = (props : SearchHeaderProps) => {
+
+    const navigate = useNavigate()
 
     const [value, setValue] = useState<string>(props.query || "")
     
@@ -19,6 +22,18 @@ export const SearchHeader = (props : SearchHeaderProps) => {
 
     const onClear = () => setValue("")
 
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === 'Enter') {
+      navigate({
+        from:"/search",
+        to:".",
+        search:{
+          q:value
+        }
+      })
+    }
+  };
+
     return <Header>
         <Header.TitleContainer>
           <Header.Title>Animal Search</Header.Title>
@@ -26,7 +41,7 @@ export const SearchHeader = (props : SearchHeaderProps) => {
               <Input.LeftIcon>
                 <img src={MagnifyingGlassIcon}/>
               </Input.LeftIcon>
-              <Input value={value} onChange={onChange} style={{width:"20em"}}/>
+              <Input value={value} onChange={onChange} style={{width:"20em"}} onKeyDown={handleKeyDown}/>
               {
                 value ?
                   <Input.RightIcon>

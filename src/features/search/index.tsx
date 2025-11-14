@@ -19,7 +19,7 @@ export default () => {
         select:(search : Query) => search.q
     });
 
-    const { data, loading } = useAnimals()
+    const { data, loading } = useAnimals(query)
 
     const [selected, setSelected] = useState<Animal | undefined>()
 
@@ -31,7 +31,7 @@ export default () => {
         <SearchHeader query={query}/>
         <div className="content-container">
             <div className="search-card-container">
-                <AnimalList data={data} onSelect={onSelect}/>
+                <AnimalList key={query} data={data} onSelect={onSelect}/>
             </div>
             {
                 selected ? 
