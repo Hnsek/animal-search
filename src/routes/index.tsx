@@ -2,7 +2,7 @@ import { createFileRoute } from '@tanstack/react-router'
 import Header from "@/components/header"
 import "./style.css"
 import Input from '@/components/input'
-
+import Button from '@/components/button'
 import MagnifyingGlassIcon from "@/assets/icons/magnifying-glass.svg"
 import XICon from "@/assets/icons/x.svg"
 import { useState } from 'react'
@@ -53,7 +53,7 @@ const Content = () => {
               undefined
           }
         </Input.SearchInput>
-
+        { value ? <Button className='button-inactive'>Buscar</Button> : undefined }
       </div>
   </div>
 }
