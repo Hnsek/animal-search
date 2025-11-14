@@ -3,5 +3,6 @@ export type Animal = {
     url: string;
     title: string;
     description: string;
-    image: string
+    image: string;
+    type: string;
 }
