@@ -4,7 +4,7 @@ import { useAnimals } from "./hooks/use-animals";
 import Card from "./components/card"
 import { useState } from "react";
 import type { Animal } from "@/entities/animal";
-
+import EmptyAlert from "./components/empty-alert"
 import AnimalList from "./components/animal-list";
 
 import "./style.css"
@@ -19,7 +19,7 @@ export default () => {
         select:(search : Query) => search.q
     });
 
-    const { data, loading } = useAnimals(query)
+    const { data } = useAnimals(query)
 
     const [selected, setSelected] = useState<Animal | undefined>()
 
@@ -31,7 +31,11 @@ export default () => {
         <SearchHeader query={query}/>
         <div className="content-container">
             <div className="search-card-container">
-                <AnimalList key={query} data={data} onSelect={onSelect}/>
+                {query ? <AnimalList key={query} data={data} onSelect={onSelect}/> : <EmptyAlert>
+                    <EmptyAlert.Message>No results found for: <span style={{fontWeight: 500}}>{query}</span></EmptyAlert.Message>
+                    <EmptyAlert.Message>Try looking for: <span style={{fontWeight: 500}}>insect, fish, horse, crocodilla, bear, cetacean, cow, lion, rabbit, cat, snake, dog, bird</span></EmptyAlert.Message>
+                </EmptyAlert>
+                }
             </div>
             {
                 selected ? 
