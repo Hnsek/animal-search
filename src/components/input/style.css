@@ -1,0 +1,43 @@
+.input{
+    border-radius: 1em;
+    border-width: 0.1em;
+    border-color: rgba(0, 0, 0, 0.3);
+    padding-left: 2.4em;
+    padding-right: 0.6em;
+    padding-top: 0.4em;
+    padding-bottom: 0.4em;
+    height: 100%;
+}
+
+.input-container{
+    display: flex;
+    height: 2.5em;
+}
+
+.search-icon{
+    width: 1em;
+}
+
+.search-icon-container{
+    position:absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    margin-left: 0.8em;
+}
+
+.x-icon{
+    width: 1em;
+}
+
+.x-icon-container{
+    position: absolute;
+    display: flex;
+    right:0;
+    align-items: center;
+    justify-content: center;
+    height: 2.5em;
+    margin-right: 0.8em;
+    background-color: red;
+}
