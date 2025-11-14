@@ -5,6 +5,8 @@ import Card from "./components/card"
 import { useState } from "react";
 import type { Animal } from "@/entities/animal";
 
+import AnimalList from "./components/animal-list";
+
 import "./style.css"
 
 type Query = {
@@ -29,17 +31,7 @@ export default () => {
         <SearchHeader query={query}/>
         <div className="content-container">
             <div className="search-card-container">
-                <Card.Container >
-                    {data.map((animal) => {
-                        return <Card key={animal.id}>
-                            <Card.Subtitle>{animal.url}</Card.Subtitle>
-                            <Card.Title>
-                                <button style={{cursor: "pointer"}} onClick={() => onSelect(animal)}>{animal.title}</button>
-                            </Card.Title>
-                            <Card.Description>{animal.description}</Card.Description>
-                        </Card>
-                    })}
-                </Card.Container>
+                <AnimalList data={data} onSelect={onSelect}/>
             </div>
             {
                 selected ? 
