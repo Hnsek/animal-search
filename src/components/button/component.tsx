@@ -5,8 +5,8 @@ export type ButtonProps = {
     children?: ReactNode
 } & React.ButtonHTMLAttributes<HTMLButtonElement>
 
-export const Button = ({children, ...buttonProps}: ButtonProps) => {
-    return <button {...buttonProps}>
+export const Button = ({children, className, ...buttonProps}: ButtonProps) => {
+    return <button className={`button ${className}`} {...buttonProps}>
         {children}
     </button>
 }
