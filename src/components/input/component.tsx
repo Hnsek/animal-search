@@ -2,12 +2,14 @@ import { type InputHTMLAttributes, type ReactNode } from "react"
 import "./style.css"
 
 export type SearchInputProps = {
+    style?: React.CSSProperties
+    className?: string
     children: ReactNode
 }
 
 export const SearchInput = (props : SearchInputProps) => {
 
-    return <div className="input-container">{props.children}</div>
+    return <div className={`input-container ${props.className}`} style={props.style}>{props.children}</div>
 }
 
 export type InputLeftIconProps = {
