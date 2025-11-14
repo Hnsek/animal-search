@@ -36,3 +36,12 @@ export const HeaderUser = (props: HeaderUserProps) => {
     return <img className="user-photo" src={props.uri}/>
 }
 
+export type HeaderTitleContainer = {
+    children? : ReactNode
+}
+
+export const HeaderTitleContainer = (props : HeaderTitleContainer) => {
+    return <div className="title-container">
+        {props.children}
+    </div>
+}
