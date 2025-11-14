@@ -5,6 +5,7 @@ import Input from '@/components/input'
 
 import MagnifyingGlassIcon from "@/assets/icons/magnifying-glass.svg"
 import XICon from "@/assets/icons/x.svg"
+import { useState } from 'react'
 
 export const Route = createFileRoute('/')({
   component: Index,
@@ -25,17 +26,34 @@ function Index() {
 }
 
 const Content = () => {
+
+  const [value, setValue] = useState<string>("")
+
+  const onChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    setValue(event.target.value)
+  }
+
+  const onClear = () => setValue("")
+
   return <div className='content-container'>
-      <Input.SearchInput>
-        <Input.LeftIcon>
-          <img src={MagnifyingGlassIcon}/>
-        </Input.LeftIcon>
-        <Input/>
-        <Input.RightIcon>
-          <button className='x-button'>
-            <img src={XICon}/>
-          </button>
-        </Input.RightIcon>
-      </Input.SearchInput>
+      <div className='content-form-container'>
+        <Input.SearchInput className='search-input'>
+          <Input.LeftIcon>
+            <img src={MagnifyingGlassIcon}/>
+          </Input.LeftIcon>
+          <Input value={value} onChange={onChange}/>
+          {
+            value ?
+              <Input.RightIcon>
+                <button className='x-button' onClick={onClear}>
+                  <img src={XICon}/>
+                </button>
+              </Input.RightIcon>
+              :
+              undefined
+          }
+        </Input.SearchInput>
+
+      </div>
   </div>
 }
